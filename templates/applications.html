@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Applications for "{{ job.title }}"</h2>
+
+{% if applications %}
+    <table>
+        <thead>
+            <tr>
+                <th>Candidate Name</th>
+                <th>Email</th>
+                <th>Skills</th>
+                <th>Score</th>
+                <th>Applied At</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for app in applications %}
+                <tr>
+                    <td>{{ app.candidate.name }}</td>
+                    <td>{{ app.candidate.email }}</td>
+                    <td>{{ app.candidate.skills }}</td>
+                    <td><strong>{{ app.score }}%</strong></td>
+                    <td>{{ app.applied_at }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No applications yet for this job.</p>
+{% endif %}
+{% endblock %}

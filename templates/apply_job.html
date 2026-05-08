@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Apply for Job</h2>
+
+    <div class="card">
+        <h3>{{ job.title }}</h3>
+        <p><strong>Required Skills:</strong> {{ job.required_skills }}</p>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn" type="submit">Submit Application</button>
+    </form>
+{% endblock %}

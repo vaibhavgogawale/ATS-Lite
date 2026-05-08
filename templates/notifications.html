@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Notifications</h2>
+
+{% if notifications %}
+    {% for n in notifications %}
+        <div class="card">
+            <p>{{ n.message }}</p>
+            <p class="muted">Time: {{ n.timestamp }}</p>
+            <p>
+                Status:
+                {% if n.is_read %}
+                    <span class="badge badge-read">Read</span>
+                {% else %}
+                    <span class="badge badge-unread">Unread</span>
+                {% endif %}
+            </p>
+            <a class="btn btn-secondary" href="{% url 'mark_notification' n.id %}">
+                Toggle Read/Unread
+            </a>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No notifications available.</p>
+{% endif %}
+{% endblock %}

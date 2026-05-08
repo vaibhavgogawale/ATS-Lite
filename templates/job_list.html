@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Job Listings</h2>
+
+<div class="actions">
+    <a class="btn" href="{% url 'job_create' %}">Create New Job</a>
+</div>
+
+{% if jobs %}
+    {% for job in jobs %}
+        <div class="card">
+            <h3>{{ job.title }}</h3>
+            <p><strong>Required Skills:</strong> {{ job.required_skills }}</p>
+            <p class="muted">Posted on {{ job.created_at }}</p>
+            <div class="actions">
+                <a class="btn" href="{% url 'apply_job' job.id %}">Apply Candidate</a>
+                <a class="btn btn-secondary" href="{% url 'applications' job.id %}">View Applications</a>
+            </div>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No jobs posted yet.</p>
+{% endif %}
+{% endblock %}
